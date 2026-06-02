@@ -52,11 +52,15 @@ builder.Services.AddCors(options =>
     });
 });
 
+// HttpClient for Meta Graph API
+builder.Services.AddHttpClient("MetaGraph");
+
 // Services
 builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStoreService, StoreService>();
-builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
+builder.Services.AddScoped<IOpenAiNlpService, OpenAiNlpService>();
+builder.Services.AddScoped<IWhatsAppService, MetaWhatsAppService>();   // ← Meta Cloud API
 builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
