@@ -1,0 +1,17 @@
+## .NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## macOS
+.DS_Store
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Secrets / local overrides
+appsettings.*.json
+!appsettings.json
